@@ -1,10 +1,22 @@
-import { EmptyState } from '@collega/design-system'
+import { buttonVariants, EmptyState } from '@collega/design-system'
+import type { Route } from 'next'
+import Link from 'next/link'
+import { NewTaskDrawer } from '@/components/boards/new-task-drawer'
+import { GatedAction } from '@/components/common/gated-action'
 import { PageHeader } from '@/components/common/page-header'
 import { Topbar } from '@/components/nav/topbar'
 import { TasksTable } from '@/components/tasks/tasks-table'
 import { TasksTabs } from '@/components/tasks/tasks-tabs'
-import { getOpenSprintsByBoard, getTasks, getWorkBoards, type TaskTab } from '@/lib/data'
-import { hasOrgWorkspace, schedulerFor } from '@/lib/roles'
+import {
+  getMemberOptions,
+  getOpenSprintsByBoard,
+  getTagRefs,
+  getTaskParentChoices,
+  getTasks,
+  getWorkBoards,
+  type TaskTab,
+} from '@/lib/data'
+import { hasOrgWorkspace, schedulerFor, writeDenial } from '@/lib/roles'
 import { requireCurrentUser } from '@/lib/server/current-user'
 
 export const metadata = { title: 'Tasks · Collega' }
@@ -70,6 +82,18 @@ export default async function TasksPage({
     tab === 'backlog' ? null : getTasks('backlog', boards, sprints, 1),
   ])
   const scheduler = schedulerFor(user)
+  const addDenial = writeDenial(user.role)
+  const canAdd = addDenial === null && boards.length > 0
+  const [members, tags, parentChoices] = canAdd
+    ? await Promise.all([
+        getMemberOptions(),
+        getTagRefs(),
+        Promise.all(boards.map((board) => getTaskParentChoices(board.id))),
+      ])
+    : [[], [], []]
+  const parentsByBoard = Object.fromEntries(
+    boards.map((board, index) => [board.id, parentChoices[index] ?? []]),
+  )
 
   return (
     <>
@@ -81,6 +105,15 @@ export default async function TasksPage({
             scheduler
               ? 'Every task on your work boards. Select tasks from one board to move them into a sprint; you can move the ones you can edit.'
               : 'Every task on your work boards.'
+          }
+          action={
+            addDenial ? (
+              <GatedAction id="why-new-task" label="Add New Task" denial={addDenial} />
+            ) : boards.length > 0 ? (
+              <Link href={`/tasks?tab=${tab}&task=new` as Route} className={buttonVariants()}>
+                Add New Task
+              </Link>
+            ) : undefined
           }
         />
         {boards.length === 0 ? (
@@ -104,6 +137,14 @@ export default async function TasksPage({
               emptyHeading={EMPTY[tab].heading}
               emptyText={EMPTY[tab].text}
             />
+            {canAdd ? (
+              <NewTaskDrawer
+                boards={boards}
+                parentsByBoard={parentsByBoard}
+                members={members}
+                tags={tags}
+              />
+            ) : null}
           </>
         )}
       </main>

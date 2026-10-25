@@ -17,18 +17,23 @@ export const NEW_TASK_PARAM = 'task'
  * Comp W screen 2: "Add a task" from a work board's Backlog. Title is the only required field; a
  * parent is optional and, left empty, makes a standalone task. Parent choices are the ideas the
  * server would accept, so the form never offers one it would refuse. "Save and add another" keeps
- * the drawer open on a fresh form.
+ * the drawer open on a fresh form. On the Tasks page there is no single board, so `boards` adds a
+ * required Board field and `parentsByBoard` supplies each board's parent choices.
  */
 export function NewTaskDrawer({
   boardId,
   boardName,
-  parents,
+  parents = [],
+  boards,
+  parentsByBoard,
   members,
   tags,
 }: {
-  boardId: string
-  boardName: string
-  parents: readonly TaskParentChoice[]
+  boardId?: string | undefined
+  boardName?: string | undefined
+  parents?: readonly TaskParentChoice[]
+  boards?: readonly { id: string; name: string }[] | undefined
+  parentsByBoard?: Readonly<Record<string, readonly TaskParentChoice[]>> | undefined
   members: MemberOption[]
   tags: TagRef[]
 }) {
@@ -54,7 +59,12 @@ export function NewTaskDrawer({
   }
 
   return (
-    <Drawer open={open} onClose={close} eyebrow={`New task · ${boardName}`} title="Add a task">
+    <Drawer
+      open={open}
+      onClose={close}
+      eyebrow={boardName ? `New task · ${boardName}` : 'New task'}
+      title="Add a task"
+    >
       <p role="status" className="sr-only">
         {added}
       </p>
@@ -62,6 +72,8 @@ export function NewTaskDrawer({
         key={formKey}
         boardId={boardId}
         parents={parents}
+        boards={boards}
+        parentsByBoard={parentsByBoard}
         members={members}
         tags={tags}
         onDone={close}
@@ -79,14 +91,18 @@ export function NewTaskDrawer({
 function NewTaskForm({
   boardId,
   parents,
+  boards,
+  parentsByBoard,
   members,
   tags,
   onDone,
   onAnother,
   focusTitle,
 }: {
-  boardId: string
+  boardId?: string | undefined
   parents: readonly TaskParentChoice[]
+  boards?: readonly { id: string; name: string }[] | undefined
+  parentsByBoard?: Readonly<Record<string, readonly TaskParentChoice[]>> | undefined
   members: MemberOption[]
   tags: TagRef[]
   onDone: () => void
@@ -95,6 +111,8 @@ function NewTaskForm({
 }) {
   const id = useId()
   const [title, setTitle] = useState('')
+  const [chosenBoardId, setChosenBoardId] = useState(boardId ?? '')
+  const [boardError, setBoardError] = useState<string | undefined>()
   const [parentId, setParentId] = useState('')
   const [description, setDescription] = useState('')
   const [assignees, setAssignees] = useState<MemberOption[]>([])
@@ -113,13 +131,15 @@ function NewTaskForm({
     const stray = tagText.trim()
       ? `Press Enter in Tags to add '${tagText.trim()}', or clear the text.`
       : undefined
+    const noBoard = chosenBoardId === '' ? 'Choose a board.' : undefined
     setTitleError(missing)
     setTagError(stray)
-    if (missing || stray) return
+    setBoardError(noBoard)
+    if (missing || stray || noBoard) return
 
     start(async () => {
       setError(null)
-      const result = await addBacklogTask(boardId, {
+      const result = await addBacklogTask(chosenBoardId, {
         title: title.trim(),
         description: description.trim(),
         assigneeUserIds: assignees.map((person) => person.id),
@@ -139,6 +159,27 @@ function NewTaskForm({
 
   return (
     <form onSubmit={submit} noValidate aria-label="Add a task" className="flex flex-col">
+      {boards ? (
+        <Field htmlFor={`${id}-board`} label="Board" required error={boardError}>
+          <Select
+            id={`${id}-board`}
+            value={chosenBoardId}
+            required
+            aria-invalid={boardError ? true : undefined}
+            onChange={(event) => {
+              setChosenBoardId(event.target.value)
+              setParentId('')
+            }}
+          >
+            <option value="">Choose a board</option>
+            {boards.map((board) => (
+              <option key={board.id} value={board.id}>
+                {board.name}
+              </option>
+            ))}
+          </Select>
+        </Field>
+      ) : null}
       <Field htmlFor={`${id}-title`} label="Title" required error={titleError}>
         <Input
           id={`${id}-title`}
@@ -161,7 +202,7 @@ function NewTaskForm({
           onChange={(event) => setParentId(event.target.value)}
         >
           <option value="">No parent (standalone task)</option>
-          {parents.map((parent) => (
+          {(parentsByBoard ? (parentsByBoard[chosenBoardId] ?? []) : parents).map((parent) => (
             <option key={parent.id} value={parent.id}>
               {parent.itemKey ? `${parent.itemKey} · ${parent.title}` : parent.title}
             </option>
