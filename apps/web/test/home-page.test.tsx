@@ -72,6 +72,7 @@ function board(over: Partial<BoardOverview> = {}): BoardOverview {
     ideaFeaturesEnabled: true,
     restricted: false,
     createdById: null,
+    canEdit: false,
     ...over,
   }
 }

@@ -135,15 +135,13 @@ export function BoardDrawer({
   let body: ReactNode = null
   let footer: ReactNode = null
   if (open !== null && mode === 'view' && board) {
-    body = (
-      <BoardFacts board={board} view={view?.boardId === board.id ? view : null} isAdmin={isAdmin} />
-    )
+    body = <BoardFacts board={board} view={view?.boardId === board.id ? view : null} />
     footer = (
       <>
         <Link href={`/boards/${board.id}`} className={buttonVariants()}>
           Open board
         </Link>
-        {isAdmin && !board.isArchived ? (
+        {board.canEdit ? (
           <Button variant="outline" onClick={() => onEdit(board.id)}>
             <Icon name="edit" />
             Edit
@@ -248,15 +246,7 @@ export function BoardDrawer({
   )
 }
 
-function BoardFacts({
-  board,
-  view,
-  isAdmin,
-}: {
-  board: BoardOverview
-  view: BoardView | null
-  isAdmin: boolean
-}) {
+function BoardFacts({ board, view }: { board: BoardOverview; view: BoardView | null }) {
   const facts: [string, ReactNode][] = [
     ['Ideas', board.ideaCount],
     ['Lanes', board.laneCount],
@@ -311,10 +301,11 @@ function BoardFacts({
           <h3 className="m-0 text-xs font-medium uppercase tracking-wider text-muted-foreground">
             Lanes
           </h3>
-          {isAdmin ? null : (
+          {board.canEdit ? null : (
             <Alert variant="note" role="status">
               <span>
-                You can see this board&rsquo;s settings but only an Org Admin can change them.
+                You can see this board&rsquo;s settings but only an Org Admin or its creator can
+                change them.
               </span>
             </Alert>
           )}

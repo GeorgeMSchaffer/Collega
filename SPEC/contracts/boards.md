@@ -23,6 +23,7 @@ List boards for an organization.
   Added 2026-09-27 (`SPEC/decisions.md`), for the richer board cards:
   - `description` string or `null`
   - `createdAtUtc` ISO 8601 UTC timestamp
+  - `canEdit` — boolean: true for an Org Admin, or for the board's creator while an active User there; false when archived (`SPEC/20-feature-board-access-and-groups.md` BAG-7). The drawer offers Edit on this flag.
   - `createdBy` — `{ userId, displayName }`, or `null` when the board records no creator or the creator no longer resolves to a user. `displayName` is `"First Last"`, as elsewhere in the API.
   - `laneCounts` — one entry per swimlane, in swimlane order, **including lanes with no ideas**:
     - `statusId`
@@ -94,7 +95,7 @@ Return board detail including swimlanes.
 ### `PUT /api/v1/boards/{boardId}`
 Update board name or selected statuses.
 
-- **Roles:** —
+- **Roles:** an Org Admin of the board's organization, or the board's creator while an active User there (`SPEC/20-feature-board-access-and-groups.md` BAG-7). Read Only and any other member `403`; a board the caller cannot see `404`.
 - **Request:** body
   - `name` required string
   - `allowUserStatusUpdate` required boolean

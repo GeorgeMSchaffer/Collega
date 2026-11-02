@@ -168,6 +168,7 @@ export type WireBoardListItem = {
   createdAtUtc: string
   /** Null when the board predates creator tracking or its creator no longer resolves. */
   createdBy: { userId: string; displayName: string } | null
+  canEdit: boolean
   /** One per swimlane, in swimlane order, zero-count lanes included. */
   laneCounts: readonly WireBoardLaneCount[]
   /** At most three, most-used first. */
@@ -620,6 +621,7 @@ export type WireMember = {
   firstName: string
   lastName: string
   email: string
+  role: string
 }
 
 /**

@@ -24,7 +24,7 @@ import {
   toOrganization,
   toProfile,
 } from '../api/adapt'
-import { apiGet, apiPath } from '../api/client'
+import { apiGet, apiPath, withQuery } from '../api/client'
 import type {
   WireAiAssistSettings,
   WireAiPromptSettings,
@@ -143,12 +143,31 @@ export async function getMembers(): Promise<Member[]> {
 export async function getOrgAdminsForOrganization(organizationId: string): Promise<Member[]> {
   failIfRequested('getOrgAdminsForOrganization')
 
-  const page = await apiGet<WirePage<WireUserListItem>>(
-    'getOrgAdminsForOrganization',
-    apiPath`/organizations/${organizationId}/users?role=OrgAdmin&pageSize=${String(API_MAX_PAGE_SIZE)}`,
-  )
+  const items = await readAllUsers('getOrgAdminsForOrganization', organizationId, 'OrgAdmin')
+  return items.map((item) => toMember(item, null))
+}
 
-  return page.items.map((item) => toMember(item, null))
+/**
+ * Every row of an organization's `/users` list, following `page` until the API's `totalCount` is
+ * reached. One page is capped at `API_MAX_PAGE_SIZE`, so a larger organization needs more than one
+ * request; stopping at the first page would show a short list and a wrong count.
+ */
+async function readAllUsers(
+  operation: string,
+  organizationId: string,
+  role?: string,
+): Promise<WireUserListItem[]> {
+  const items: WireUserListItem[] = []
+  for (let page = 1; ; page += 1) {
+    const params = new URLSearchParams({ pageSize: String(API_MAX_PAGE_SIZE), page: String(page) })
+    if (role !== undefined) params.set('role', role)
+    const result = await apiGet<WirePage<WireUserListItem>>(
+      operation,
+      withQuery(apiPath`/organizations/${organizationId}/users`, params),
+    )
+    items.push(...result.items)
+    if (result.items.length === 0 || items.length >= result.totalCount) return items
+  }
 }
 
 /**
@@ -167,12 +186,8 @@ export async function getOrgAdminsForOrganization(organizationId: string): Promi
 export async function getMembersForOrganization(organizationId: string): Promise<Member[]> {
   failIfRequested('getMembersForOrganization')
 
-  const page = await apiGet<WirePage<WireUserListItem>>(
-    'getMembersForOrganization',
-    apiPath`/organizations/${organizationId}/users?pageSize=${String(API_MAX_PAGE_SIZE)}`,
-  )
-
-  return page.items.map((item) => toMember(item, null))
+  const items = await readAllUsers('getMembersForOrganization', organizationId)
+  return items.map((item) => toMember(item, null))
 }
 
 /**

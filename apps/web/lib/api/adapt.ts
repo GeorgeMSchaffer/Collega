@@ -371,6 +371,7 @@ export function toBoardOverview(wire: WireBoardListItem): BoardOverview {
     ideaFeaturesEnabled: wire.ideaFeaturesEnabled,
     restricted: wire.visibility === 'Restricted',
     createdById: wire.createdBy?.userId ?? null,
+    canEdit: wire.canEdit,
   }
 }
 
@@ -729,7 +730,11 @@ export function toIssueTask(wire: WireIssueTask): IssueTask {
 }
 
 export function toMemberOption(wire: WireMember): MemberOption {
-  return { id: wire.userId, name: `${wire.firstName} ${wire.lastName}`.trim() }
+  return {
+    id: wire.userId,
+    name: `${wire.firstName} ${wire.lastName}`.trim(),
+    role: toRole(wire.role),
+  }
 }
 
 // Board References: metric types, Outcomes, the roadmap (slice 260). Appended.

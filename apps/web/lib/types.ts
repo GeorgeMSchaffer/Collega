@@ -336,6 +336,8 @@ export type BoardOverview = {
   /** Restricted to chosen people and groups; the lists show a lock. */
   restricted: boolean
   createdById: string | null
+  /** An Org Admin, or the creator while a User: the drawer offers Edit. */
+  canEdit: boolean
 }
 
 /**
@@ -851,7 +853,7 @@ export type IssueTask = {
 }
 
 /** An active member of the organization, for the sprint owner and task assignee pickers. */
-export type MemberOption = { id: string; name: string }
+export type MemberOption = { id: string; name: string; role?: Role }
 
 /** A member a comment can @mention: the API resolves a mention by email address. */
 export type MentionCandidate = MemberOption & { email: string }

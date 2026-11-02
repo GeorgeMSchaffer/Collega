@@ -76,6 +76,7 @@ Minimal list of an organization's active members (id, name, email only) for the 
   - `firstName`
   - `lastName`
   - `email`
+  - `role` (added 2026-11-01) — `SiteAdmin`, `OrgAdmin`, `User` or `ReadOnly`; lets the board Access picker leave Org Admins out (`SPEC/20-feature-board-access-and-groups.md` BAG-7e).
 - **Errors:**
   - `401` caller is not authenticated
   - `404` organization does not exist or is outside caller scope

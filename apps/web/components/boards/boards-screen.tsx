@@ -160,8 +160,7 @@ export function BoardsScreen({
     const board = boards.find((candidate) => candidate.id === requested)
     if (!board) return null
     // An archived board's settings are frozen (rule 13), so its edit link reads as its view.
-    const editing =
-      params.get('mode') === 'edit' && isAdmin && !board.isArchived && form?.boardId === board.id
+    const editing = params.get('mode') === 'edit' && board.canEdit && form?.boardId === board.id
     return { mode: editing ? 'edit' : 'view', board }
   })()
 
@@ -229,7 +228,7 @@ export function BoardsScreen({
       onEdit={(from) => navigate(board.id, 'edit', from)}
       onRemove={() => ask(board)}
       removeKind={board.isArchived ? 'unarchive' : 'archive'}
-      canEdit={isAdmin && !board.isArchived}
+      canEdit={board.canEdit}
       canRemove={isAdmin}
     />
   )

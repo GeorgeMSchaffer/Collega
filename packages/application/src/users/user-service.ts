@@ -130,7 +130,13 @@ export class UserService {
       })
 
       for (const u of result.items) {
-        members.push({ userId: u.id, firstName: u.firstName, lastName: u.lastName, email: u.email })
+        members.push({
+          userId: u.id,
+          firstName: u.firstName,
+          lastName: u.lastName,
+          email: u.email,
+          role: u.role,
+        })
       }
 
       if (members.length >= result.totalCount || result.items.length === 0) {

@@ -162,6 +162,7 @@ export class BoardService {
                 userId: board.createdByUserId,
                 displayName: `${creatorName.firstName} ${creatorName.lastName}`.trim(),
               },
+        canEdit: this.canEditBoard(board),
         laneCounts: buildSwimlaneDetails(board, statusLookup).map((lane) => ({
           statusId: lane.statusId,
           statusName: lane.statusName,
@@ -384,7 +385,7 @@ export class BoardService {
       throw new NotFoundError('Board not found.')
     }
 
-    this.ensureAdminScope(existing.organizationId)
+    this.ensureBoardEditScope(existing)
     const forceReason = readForceReason(command.forceReason, this.requireAuthenticatedRole())
 
     const statusLookup = await this.loadStatusLookup(existing.organizationId)
@@ -881,7 +882,7 @@ export class BoardService {
       throw new NotFoundError('Board not found.')
     }
 
-    this.ensureAdminScope(existing.organizationId)
+    this.ensureBoardEditScope(existing)
 
     const orderedStatusIds = orderSwimlaneInputs(command.swimlanes).map((lane) => lane.statusId)
     if (new Set(orderedStatusIds).size !== orderedStatusIds.length) {
@@ -1095,7 +1096,7 @@ export class BoardService {
 
   /**
    * Who may create a board: an Org Admin or a User of that organization (`SPEC/decisions.md`
-   * 2026-10-04). Editing, archiving and reordering an existing board stay `ensureAdminScope`.
+   * 2026-10-04). Editing and reordering an existing board are `ensureBoardEditScope`; archiving stays `ensureAdminScope`.
    */
   private ensureCreateScope(organizationId: string): Role {
     const role = this.requireAuthenticatedRole()
@@ -1137,6 +1138,17 @@ export class BoardService {
     )
   }
 
+  /** The read flag for `ensureBoardEditScope`: the same rule, false on an archived board. */
+  private canEditBoard(board: Board): boolean {
+    const role = this.currentUser.role
+    return (
+      role !== null &&
+      !board.isArchived &&
+      this.currentUser.organizationId === board.organizationId &&
+      this.mayChooseAllowedIdeaTypes(board, role)
+    )
+  }
+
   private mayChooseAllowedIdeaTypes(board: Board, role: Role): boolean {
     return (
       role === Role.OrgAdmin ||
@@ -1144,6 +1156,23 @@ export class BoardService {
         board.createdByUserId !== null &&
         board.createdByUserId === this.currentUser.userId)
     )
+  }
+
+  /**
+   * Who may edit a board's settings and lanes: an Org Admin of its organization, or its creator
+   * while a User there (`SPEC/20-feature-board-access-and-groups.md` BAG-5). Archiving stays with
+   * Org Admins.
+   */
+  private ensureBoardEditScope(board: Board): void {
+    const role = this.requireAuthenticatedRole()
+    if (
+      role === Role.User &&
+      this.currentUser.organizationId === board.organizationId &&
+      this.mayChooseAllowedIdeaTypes(board, role)
+    ) {
+      return
+    }
+    this.ensureAdminScope(board.organizationId)
   }
 
   private ensureAdminScope(organizationId: string): void {

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board edit and access: today vs after</title>
+<style>
+  :root { --bg:#f6f5f2; --fg:#1d1d1b; --muted:#6b6a64; --line:#d9d6cd; --yes:#2f7d4f; --no:#a33b2e; --accent:#e8a33d; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg:#121314; --fg:#ecebe6; --muted:#9a998f; --line:#2c2d2f; --yes:#6fc38f; --no:#e07a6b; --accent:#e8a33d; }
+  }
+  :root[data-theme="dark"] { --bg:#121314; --fg:#ecebe6; --muted:#9a998f; --line:#2c2d2f; --yes:#6fc38f; --no:#e07a6b; --accent:#e8a33d; }
+  body { margin:0; padding:24px 16px; background:var(--bg); color:var(--fg); font:14px/1.45 system-ui, sans-serif; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  p.lead { color:var(--muted); margin:0 0 20px; }
+  table { border-collapse:collapse; width:100%; max-width:860px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); font-weight:600; }
+  th.group { text-align:center; border-bottom:none; }
+  .yes { color:var(--yes); font-weight:600; }
+  .no { color:var(--no); }
+  .changed { background:color-mix(in srgb, var(--accent) 16%, transparent); }
+  .note { color:var(--muted); font-size:12px; }
+  .drawer { margin-top:28px; max-width:360px; border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .btn { display:inline-block; border:1px solid var(--line); border-radius:6px; padding:6px 12px; margin-right:6px; }
+  .btn.primary { background:var(--accent); color:#1d1d1b; border-color:var(--accent); }
+  .banner { border-left:3px solid var(--accent); padding:8px 10px; margin:12px 0; color:var(--muted); font-size:12px; }
+  .chip { display:inline-block; border:1px solid var(--line); border-radius:999px; padding:2px 8px; margin:2px; font-size:12px; }
+  @media (max-width:560px) { th, td { padding:8px; font-size:13px; } }
+</style>
+</head>
+<body>
+<h1>Who can edit a board, today and after</h1>
+<p class="lead">Shaded cells change. "See" is unchanged everywhere: groups and people grant visibility only.</p>
+
+<table>
+  <thead>
+    <tr><th></th><th class="group" colspan="2">Today</th><th class="group" colspan="2">After</th></tr>
+    <tr><th>Who</th><th>Edit board</th><th>Set access</th><th>Edit board</th><th>Set access</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Org Admin</td>
+      <td class="yes">Yes, any board</td><td class="yes">Yes</td>
+      <td class="yes">Yes, any board</td><td class="yes">Yes</td>
+    </tr>
+    <tr>
+      <td>Creator (a User)</td>
+      <td class="no changed">No: Edit is hidden</td><td class="yes changed">At create only</td>
+      <td class="yes changed">Yes, their boards</td><td class="yes changed">Yes, any time</td>
+    </tr>
+    <tr>
+      <td>User granted access, not creator</td>
+      <td class="no">No</td><td class="no">No</td>
+      <td class="no">No</td><td class="no">No</td>
+    </tr>
+    <tr>
+      <td>Read Only</td>
+      <td class="no">No</td><td class="no">No</td>
+      <td class="no">No</td><td class="no">No</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="drawer" aria-label="Board drawer, after">
+  <div class="note">Boards · Access check board (drawer, signed in as the creator)</div>
+  <div style="font-weight:600; margin:6px 0 2px;">Access check board</div>
+  <div class="note">Chosen people · created by you</div>
+  <div class="banner">Before: this banner showed to creators and blocked Edit.<br>After: removed for creators; shown only to people with no edit rights.</div>
+  <div>
+    <span class="btn">Open board</span>
+    <span class="btn primary">Edit</span>
+  </div>
+  <div style="margin-top:12px;" class="note">Access picker, after</div>
+  <div><span class="chip">Core team · 2</span><span class="chip">Maya Collaborator ×</span></div>
+</div>
+</body>
+</html>

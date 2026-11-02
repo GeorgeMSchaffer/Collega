@@ -160,6 +160,24 @@ not only by shape).
 board to a group; a group member sees it; a non-member gets 404 on its URL; removing the member
 hides it); checked in the browser on desktop and at 375px, Graphite and Terrazzo.
 
+### BAG-7 Who may edit a board — Added
+
+`SPEC/decisions.md` 2026-11-01.
+
+- **7a** An Org Admin of the board's organization may edit any board there, archived or not
+  apart from the archive itself (archiving stays with Org Admins).
+- **7b** A User may edit a board they created while still active in the same organization.
+  Edit covers name, description, lanes and reorder, idea features, allowed idea types and access.
+- **7c** Any other reader, including a User who has access to the board but did not create it,
+  and a Read Only member, sees the board but cannot edit it (`403`). The board list carries
+  `canEdit`, so the drawer offers Edit only where the server would accept it.
+- **7d** Archived boards cannot be edited by anyone (`409`, as today).
+- **7e** The Access picker leaves Org Admins out, since they always see the board. Roles are read
+  from `/members`, which now carries `role` for every active member (`SPEC/contracts/users.md`),
+  so a User's picker leaves them out too.
+
+*Oracle:* application tests for 7a–7d; web test for the drawer's Edit visibility.
+
 ## Design
 
 **The fact that makes this safe:** visibility defaults to `Organization`, and the filter is a set
@@ -248,5 +266,7 @@ pnpm test:e2e -- restricted-board
   are listed to every member (1b).
 - **Open, non-blocking:** whether the Restricted board's lock mark tells non-admins *who* has
   access (the access list is visible to anyone who can see the board as proposed).
+- **Settled 2026-11-01 (7e):** roles are added to `/members`, so the Access picker leaves Org Admins
+  out for a User too.
 - **Open, non-blocking:** public portal targeting a Restricted board — no portal exists yet; decide
   when one is specified.

@@ -35,6 +35,7 @@ Every entry, newest first. "Full below" entries are in this file; the rest are i
 | 2026-10-27 | Sign-in messages show on the first page after signing in only | active | full below |
 | 2026-10-27 | Usage analytics records what members view, tied to their account | active | full below |
 | 2026-10-27 | Admins can post sign-in messages, system-wide or per organization | active | full below |
+| 2026-11-01 | Creators and Org Admins edit boards; access holders see them | active | full below |
 | 2026-10-26 | A board can be Restricted to named users and groups | active | full below |
 | 2026-10-26 | An MCP server lets members' AI clients read their organization's data; Auth0 is the authorization server | active | full below |
 | 2026-10-25 | A Sprints page shows every sprint in three columns (Upcoming, Ongoing, Completed) | active | full below |
@@ -158,6 +159,26 @@ Every entry, newest first. "Full below" entries are in this file; the rest are i
 | 2026-09-02 | The board is a scrolling rail of fixed-width columns | active | [2026-08-31 to 2026-09-04](decisions/archive-2026-08-31-to-2026-09-04.md) |
 
 ---
+
+## 2026-11-01 — Creators and Org Admins edit boards; access holders see them
+
+**Decided by the owner.** Who may edit a board: an Org Admin edits every board in their
+organization; a User edits a board they created. Anyone who can see a board, through the
+organization, the creator, or an access grant to them directly or through a group, may read it. Groups
+and access grants decide visibility only. A User's role decides what they may change, not
+their group membership.
+
+Edit covers the board's name, description, lanes (including reorder), idea features, allowed
+idea types and access. Archiving stays with Org Admins. Read Only members cannot edit.
+
+**Supersedes** the clause in the 2026-10-04 decision that left editing an existing board to Org
+Admins. The creation rule there stands.
+
+**Why:** a restricted board nobody but an Org Admin can change was a dead end for the people
+who set it up; the gap surfaced in the 2026-10-28 browser check of Access.
+
+**Where:** `SPEC/20-feature-board-access-and-groups.md` BAG-7; `SPEC/contracts/boards.md`
+`PUT /api/v1/boards/{boardId}` and `canEdit` on the board list.
 
 ## 2026-10-28 — The Site Admin usage screen: placement, older period, named trail rows
 

@@ -6,9 +6,8 @@ import type { AccessSetup, BoardOverview, BoardWithLanes } from '@/lib/types'
  * What the board form's Access section needs, read on the server beside the rest of the form.
  *
  * An Org Admin reads `/users`, whose rows carry role and status, so the section can leave Org
- * Admins out of the picker and count who can see the board. A User creating a board may not list
- * users and gets `/members` (active, no role); the section then shows no count rather than a wrong
- * one.
+ * Admins out of the picker and count who can see the board. A User gets `/members` (active, with
+ * role, unpaged), so the picker leaves Org Admins out for them too and the count is complete.
  */
 export async function loadAccessSetup(board: {
   restricted: boolean
@@ -29,7 +28,12 @@ export async function loadAccessSetup(board: {
           })),
         )
       : getMemberOptions().then((members) =>
-          members.map((member) => ({ id: member.id, name: member.name, role: null, active: true })),
+          members.map((member) => ({
+            id: member.id,
+            name: member.name,
+            role: member.role ?? null,
+            active: true,
+          })),
         ),
   ])
 

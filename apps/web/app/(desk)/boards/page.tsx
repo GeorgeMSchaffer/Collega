@@ -143,8 +143,9 @@ export default async function BoardsPage({ searchParams }: { searchParams: Promi
   // One request for every board, archived ones included: the Status filter, sorting and paging all
   // happen in the client, and the lane counts, top tags and creator arrive on each list item.
   const boards = await getBoardOverviews({ includeArchived: true })
-  // Creating is open to a User too; editing an existing board is not.
-  const formDenial = first(search.board) === 'new' ? createDenial : adminDenial
+  // Creating is open to a User too; editing is open to an Org Admin and to the board's creator.
+  const editable = boards.find((board) => board.id === first(search.board))?.canEdit === true
+  const formDenial = first(search.board) === 'new' ? createDenial : editable ? null : adminDenial
   const form = formDenial === null ? await formFor(search, boards, adminDenial === null) : null
   const view = form === null ? await viewFor(search, boards) : null
   // The quick-add row's lanes: the first of the catalog, as the drawer defaults them.
