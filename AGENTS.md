@@ -60,7 +60,8 @@ narratives to `SPEC/tracker-history.md`.
   `tools/golden/AGENTS.md`. Its recorded corpus is frozen data, not a gate or specification.
   Prompt changes are measured against the committed v1 baseline in `tools/prompt-eval`.
 
-OAuth/SSO, SAML, guaranteed outbound email delivery and remember-this-device remain deferred.
+OAuth/SSO, SAML and remember-this-device remain deferred. Outbound email (Neo SMTP), password
+reset and verify-by-email signup are first-tenant blockers (`SPEC/decisions.md` 2026-12-07).
 Per-organization AI credentials remain unimplemented; do not build either without an explicit ask.
 
 `pnpm check` is the completion gate (lint, typecheck, tests and build); run the browser E2E suite

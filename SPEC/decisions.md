@@ -173,8 +173,15 @@ The account-lockout denial of service (2026-09-11) is **not** a first-tenant blo
 recorded open risk, scheduled with the Redis/Vercel KV work.
 
 **Supersedes** the deferral of outbound email delivery and self-service password reset as post-MVP
-(`SPEC/95-next-sprints.md`, `SPEC/10-requirements.md`). Not yet specified: the email provider is a
-new dependency and needs the owner's approval; a spec and comps come first.
+(`SPEC/95-next-sprints.md`, `SPEC/10-requirements.md`).
+
+**Provider (owner, same day):** Neo mail (neo.space) over SMTP (`smtp0001.neo.space`, 465 TLS) on
+the `worksprint.io` domain. Mailboxes created: `info@`, `admin@`, `support@`, `sales@` and
+`do-not-reply@worksprint.io`. Defaults until the spec says otherwise: system mail is sent from
+`do-not-reply@worksprint.io` with `Reply-To: support@worksprint.io`. Each mailbox used for SMTP needs
+Neo's per-mailbox third-party-app access switched on (a `535` with a correct password means it is
+off). SPF, DKIM and DMARC for `worksprint.io` are to be checked before the first send. An SMTP client
+library is a new dependency and needs the owner's approval. A spec and comps come first.
 
 ---
 
