@@ -23,7 +23,9 @@ Newest first.
 |---|---|
 | [`2026-10-12-narratives-part-2.md`](tracker-history/2026-10-12-narratives-part-2.md) | "Narratives", continued: the 2026-09-12 "Agreed order of work". **Newest narratives file** |
 | [`2026-09-28-narratives.md`](tracker-history/2026-09-28-narratives.md) | "Narratives": Sprint 5 through Sprint 7.5, and the 2026-09-12 Application QA pass.  |
-| [`2026-10-12-rows-part-4.md`](tracker-history/2026-10-12-rows-part-4.md) | Rows, continued: the second half of slices 119–175 and Item terminology. **Newest rows file**, 33,043 bytes |
+| [`2026-12-07-rows-part-6.md`](tracker-history/2026-12-07-rows-part-6.md) | Rows, continued: the rest of the 2026-12-07 move. **Newest rows file**, 22,643 bytes |
+| [`2026-12-07-rows-part-5.md`](tracker-history/2026-12-07-rows-part-5.md) | Rows: the whole Current Status table as of `b2a1eaa7` (cutover, Sprint 14–17, Board References, allowed idea types, Restricted boards, usage analytics, sign-in messages, idea assistant v2, MCP spec) |
+| [`2026-10-12-rows-part-4.md`](tracker-history/2026-10-12-rows-part-4.md) | Rows, continued: the second half of slices 119–175 and Item terminology. 33,043 bytes |
 | [`2026-10-12-rows-part-3.md`](tracker-history/2026-10-12-rows-part-3.md) | Rows, continued: slices 119–175 in tracker order, from the SPEC restructure (119) on |
 | [`2026-09-28-rows-part-2.md`](tracker-history/2026-09-28-rows-part-2.md) | "Current Status rows, moved", continued: e2e harness and Local DB, then slices 093–118. |
 | [`2026-09-28-rows-part-1.md`](tracker-history/2026-09-28-rows-part-1.md) | "Current Status rows, moved": the 2026-09-13 re-derivation notes, then MVP epics, Sprint 9 and the conversion, Deployment, Authentication hardening, Schema drift, Branch inventory, Issues & Delivery, and the other rows moved 2026-09-28 |
