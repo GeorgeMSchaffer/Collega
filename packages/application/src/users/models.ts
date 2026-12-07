@@ -48,16 +48,17 @@ export type UserListResult = {
 }
 
 /**
- * Minimal, non-privileged view of an active organization member - id, name, and email only -
- * for the idea assignee picker and mention lookup. Unlike `UserListItem` this carries no role
- * or status and is readable by any authenticated caller in the organization, not only admins
- * (SPEC/20-feature-ideas-and-engagement.md Permissions).
+ * Minimal view of an active organization member - id, name, email and role - for the idea
+ * assignee picker, mention lookup and the board Access picker. No status, and readable by any
+ * authenticated caller in the organization, not only admins (SPEC/20-feature-ideas-and-engagement.md
+ * Permissions). The role lets the Access picker leave Org Admins out (BAG-7e).
  */
 export type OrganizationMember = {
   readonly userId: string
   readonly firstName: string
   readonly lastName: string
   readonly email: string
+  readonly role: string
 }
 
 /** Shape matches `GET /api/v1/users/{id}` detail. */

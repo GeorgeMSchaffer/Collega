@@ -95,6 +95,8 @@ export type BoardListItem = {
   readonly createdAtUtc: Date
   /** `null` when the board records no creator, or the creator no longer resolves to a user. */
   readonly createdBy: BoardCreator | null
+  /** Whether the reader may edit the board: an Org Admin, or its creator while a User; false when archived. */
+  readonly canEdit: boolean
   /** Every swimlane in order, zero-count lanes included, over the same ideas as `ideaCount`. */
   readonly laneCounts: readonly BoardLaneCount[]
   /** At most three, by idea count descending then name ascending. */

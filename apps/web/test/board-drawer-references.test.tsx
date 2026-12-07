@@ -71,6 +71,7 @@ function overview(over: Partial<BoardOverview> = {}): BoardOverview {
     ideaFeaturesEnabled: true,
     restricted: false,
     createdById: null,
+    canEdit: false,
     ...over,
   }
 }
@@ -113,7 +114,7 @@ function screenAs(
 ) {
   const children: ReactNode = (
     <BoardsScreen
-      boards={[props.board ?? overview()]}
+      boards={[props.board ?? overview({ canEdit: role === 'OrgAdmin' })]}
       adminDenial={boardAdminDenial(role)}
       createDenial={boardCreateDenial(role)}
       form={props.form ?? null}
@@ -126,7 +127,8 @@ function screenAs(
 const dialog = () => screen.getByRole('complementary')
 
 describe('the Boards drawer in view mode, by role', () => {
-  const BANNER = 'You can see this board’s settings but only an Org Admin can change them.'
+  const BANNER =
+    'You can see this board’s settings but only an Org Admin or its creator can change them.'
 
   beforeEach(() => {
     search.params = new URLSearchParams('board=b-1')
@@ -139,6 +141,12 @@ describe('the Boards drawer in view mode, by role', () => {
     expect(
       within(dialog()).getByText('References Implementation. Auto-creates one task on entry.'),
     ).toBeTruthy()
+  })
+
+  it('gives a User who created the board an Edit button and no banner', () => {
+    screenAs('User', { board: overview({ canEdit: true, createdById: 'u-1' }) })
+    expect(within(dialog()).getByRole('button', { name: /Edit/ })).toBeTruthy()
+    expect(within(dialog()).queryByText(BANNER)).toBeNull()
   })
 
   it.each(['User', 'ReadOnly'] as const)(

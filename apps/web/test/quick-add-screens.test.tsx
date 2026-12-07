@@ -356,6 +356,7 @@ function overview(name: string): BoardOverview {
     ideaFeaturesEnabled: true,
     restricted: false,
     createdById: null,
+    canEdit: false,
   }
 }
 

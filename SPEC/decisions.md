@@ -29,6 +29,7 @@ Every entry, newest first. "Full below" entries are in this file; the rest are i
 | Date | Decision | Status | Where |
 |---|---|---|---|
 | 2026-11-09 | Item names the object in presentation; Idea remains the internal model | active | full below |
+| 2026-11-01 | Creators and Org Admins edit boards; access holders see them | active | full below |
 | 2026-10-28 | The Site Admin usage screen: placement, older period, named trail rows | active | full below |
 | 2026-10-28 | The usage report reads bound older periods and trail paging | active | full below |
 | 2026-10-28 | `GET /auth/me` reports `requiresPasswordChange` | active | full below |
@@ -76,7 +77,7 @@ Every entry, newest first. "Full below" entries are in this file; the rest are i
 | 2026-10-04 | An organization is created with its first Org Admin | active | [2026-10-04 to 2026-10-15](decisions/archive-2026-10-04-to-2026-10-15.md) |
 | 2026-10-04 | Three vertical demo organizations join Acme and Blue Harbor | active | [2026-10-04 to 2026-10-15](decisions/archive-2026-10-04-to-2026-10-15.md) |
 | 2026-10-04 | The sign-in pitch shows the product, not the primary colour | active | [2026-10-04 to 2026-10-15](decisions/archive-2026-10-04-to-2026-10-15.md) |
-| 2026-10-04 | Users create boards; managing them stays Org Admin | active | [2026-10-04 to 2026-10-15](decisions/archive-2026-10-04-to-2026-10-15.md) |
+| 2026-10-04 | Users create boards; managing them stays Org Admin | superseded in part | [2026-10-04 to 2026-10-15](decisions/archive-2026-10-04-to-2026-10-15.md) |
 | 2026-10-04 | One Enter adds a tag on the idea form | active | [2026-10-04 to 2026-10-15](decisions/archive-2026-10-04-to-2026-10-15.md) |
 | 2026-10-04 | Graphite is the default theme | active | [2026-10-04 to 2026-10-15](decisions/archive-2026-10-04-to-2026-10-15.md) |
 | 2026-10-04 | Fieldsets: reusable groups of fields, attached to idea types | active | [2026-09-29 to 2026-10-04](decisions/archive-2026-09-29-to-2026-10-04.md) |
@@ -178,6 +179,28 @@ The owner also approved necessary existing label-expectation updates and require
 decision/tracker documentation. No new behavior or tests belong to this terminology change.
 Older specs continue to describe the internal Idea model; this decision governs its
 presentation rather than renaming those specifications or contracts.
+
+---
+
+## 2026-11-01 — Creators and Org Admins edit boards; access holders see them
+
+**Decided by the owner.** Who may edit a board: an Org Admin edits every board in their
+organization; a User edits a board they created. Anyone who can see a board, through the
+organization, the creator, or an access grant to them directly or through a group, may read it. Groups
+and access grants decide visibility only. A User's role decides what they may change, not
+their group membership.
+
+Edit covers the board's name, description, lanes (including reorder), idea features, allowed
+idea types and access. Archiving stays with Org Admins. Read Only members cannot edit.
+
+**Supersedes** the clause in the 2026-10-04 decision that left editing an existing board to Org
+Admins. The creation rule there stands.
+
+**Why:** a restricted board nobody but an Org Admin can change was a dead end for the people
+who set it up; the gap surfaced in the 2026-10-28 browser check of Access.
+
+**Where:** `SPEC/20-feature-board-access-and-groups.md` BAG-7; `SPEC/contracts/boards.md`
+`PUT /api/v1/boards/{boardId}` and `canEdit` on the board list.
 
 ## 2026-10-28 — The Site Admin usage screen: placement, older period, named trail rows
 

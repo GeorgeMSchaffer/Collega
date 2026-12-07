@@ -160,6 +160,7 @@ function boardOverview(name: string, overrides: Partial<BoardOverview> = {}): Bo
     ideaFeaturesEnabled: true,
     restricted: false,
     createdById: null,
+    canEdit: false,
     ...overrides,
   }
 }
@@ -209,7 +210,7 @@ describe('Boards screen', () => {
   })
 
   it('gives an Org Admin View, Edit and Archive', () => {
-    renderBoards('OrgAdmin', [boardOverview('Assembly')])
+    renderBoards('OrgAdmin', [boardOverview('Assembly', { canEdit: true })])
     expect(action('View Assembly')).not.toBeNull()
     expect(action('Edit Assembly')).not.toBeNull()
     expect(action('Archive Assembly')).not.toBeNull()
