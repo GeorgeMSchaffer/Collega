@@ -103,9 +103,11 @@ describe('the groups list', () => {
   it('shows each group with its member and board counts, and a dash for none', () => {
     show({ canManage: false })
     const core = screen.getByRole('row', { name: /Core team/ })
-    expect(within(core).getAllByRole('cell').map((c) => c.textContent)).toEqual(
-      expect.arrayContaining(['2']),
-    )
+    expect(
+      within(core)
+        .getAllByRole('cell')
+        .map((c) => c.textContent),
+    ).toEqual(expect.arrayContaining(['2']))
     const pilots = screen.getByRole('row', { name: /Pilots/ })
     expect(within(pilots).getByText('—')).toBeTruthy()
   })
@@ -169,7 +171,9 @@ describe('the group drawer for an Org Admin', () => {
     expect(data.get('name')).toBe('Core crew')
     expect(data.get('description')).toBe('Product core')
     expect(data.getAll('userIds').sort()).toEqual(['u-1', 'u-3'])
-    await waitFor(() => expect(nav.push).toHaveBeenCalledWith('/settings/groups?group=g-1', { scroll: false }))
+    await waitFor(() =>
+      expect(nav.push).toHaveBeenCalledWith('/settings/groups?group=g-1', { scroll: false }),
+    )
   })
 
   it('creates a group with a null id from the new-group drawer', async () => {
@@ -216,7 +220,9 @@ describe('the group drawer for an Org Admin', () => {
 describe('deleting a group', () => {
   function askToDelete(group: GroupDetail) {
     show({ canManage: true, openGroup: group }, 'group=g-1')
-    fireEvent.click(within(screen.getByRole('complementary')).getByRole('button', { name: /Delete/ }))
+    fireEvent.click(
+      within(screen.getByRole('complementary')).getByRole('button', { name: /Delete/ }),
+    )
   }
 
   it('asks first, names every board the group is on, and deletes nothing yet', () => {
@@ -235,7 +241,12 @@ describe('deleting a group', () => {
 
   it('does not delete when cancelled', () => {
     askToDelete(detail())
-    fireEvent.click(within(document.querySelector('dialog') as HTMLElement).getByRole('button', { name: 'Cancel', hidden: true }))
+    fireEvent.click(
+      within(document.querySelector('dialog') as HTMLElement).getByRole('button', {
+        name: 'Cancel',
+        hidden: true,
+      }),
+    )
     expect(deleteGroup).not.toHaveBeenCalled()
   })
 
@@ -243,7 +254,9 @@ describe('deleting a group', () => {
     askToDelete(detail())
     fireEvent.click(screen.getByRole('button', { name: 'Delete group' }))
     await waitFor(() => expect(deleteGroup).toHaveBeenCalledWith('g-1'))
-    await waitFor(() => expect(nav.push).toHaveBeenCalledWith('/settings/groups', { scroll: false }))
+    await waitFor(() =>
+      expect(nav.push).toHaveBeenCalledWith('/settings/groups', { scroll: false }),
+    )
   })
 
   it('shows the API refusal in an alert and leaves the drawer open', async () => {

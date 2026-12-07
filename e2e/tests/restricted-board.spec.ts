@@ -138,7 +138,10 @@ test.describe('a Restricted board', () => {
         if (await drawer.isVisible().catch(() => false)) {
           await drawer.getByRole('button', { name: /Delete/ }).click()
           await adminPage.getByRole('button', { name: 'Delete group' }).click()
-          await expect(adminPage.getByRole('button', { name: `View ${GROUP}` })).toHaveCount(0, TIMEOUT)
+          await expect(adminPage.getByRole('button', { name: `View ${GROUP}` })).toHaveCount(
+            0,
+            TIMEOUT,
+          )
         }
       }
       await admin.close()

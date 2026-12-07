@@ -89,7 +89,9 @@ describe('saveGroup', () => {
   it('says the details were saved when only the members are refused, and revalidates', async () => {
     put
       .mockResolvedValueOnce(undefined)
-      .mockRejectedValueOnce(new ApiError(400, '/groups/g-1/members', 'Invalid.', { userIds: 'Unknown user.' }))
+      .mockRejectedValueOnce(
+        new ApiError(400, '/groups/g-1/members', 'Invalid.', { userIds: 'Unknown user.' }),
+      )
     const result = await saveGroup('g-1', form())
     expect(result.savedId).toBeNull()
     expect(result.error).toContain('The name and description were saved, but the members were not.')
@@ -98,7 +100,9 @@ describe('saveGroup', () => {
   })
 
   it('shows a 403 in the banner', async () => {
-    put.mockRejectedValueOnce(new ApiError(403, '/groups/g-1', 'Only an Org Admin can change groups.'))
+    put.mockRejectedValueOnce(
+      new ApiError(403, '/groups/g-1', 'Only an Org Admin can change groups.'),
+    )
     expect(await saveGroup('g-1', form())).toEqual({
       error: 'Only an Org Admin can change groups.',
       errors: {},

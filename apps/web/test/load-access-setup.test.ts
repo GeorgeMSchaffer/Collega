@@ -30,9 +30,10 @@ beforeEach(() => {
       ],
     },
   ])
-  data.getMemberOptions
-    .mockReset()
-    .mockResolvedValue([{ id: 'u-1', name: 'Zed Last' }, { id: 'u-2', name: 'Abe First' }])
+  data.getMemberOptions.mockReset().mockResolvedValue([
+    { id: 'u-1', name: 'Zed Last' },
+    { id: 'u-2', name: 'Abe First' },
+  ])
   data.getMembersForOrganization.mockReset().mockResolvedValue([
     { id: 'u-1', displayName: 'Zed Last', role: 'User', status: 'Active' },
     { id: 'u-2', displayName: 'Abe First', role: 'OrgAdmin', status: 'Deactivated' },

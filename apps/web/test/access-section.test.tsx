@@ -46,9 +46,9 @@ function show(over: Partial<AccessSetup> = {}) {
 }
 
 const hidden = (name: string) =>
-  Array.from(document.querySelectorAll<HTMLInputElement>(`input[type="hidden"][name="${name}"]`)).map(
-    (input) => input.value,
-  )
+  Array.from(
+    document.querySelectorAll<HTMLInputElement>(`input[type="hidden"][name="${name}"]`),
+  ).map((input) => input.value)
 const choose = (label: RegExp) => fireEvent.click(screen.getByRole('radio', { name: label }))
 const RESTRICTED = /Only people and groups I choose/
 const EVERYONE = /Everyone in Acme Robotics/
@@ -88,7 +88,9 @@ describe('choosing who can see the board', () => {
     show({ restricted: true })
     const picker = screen.getByRole('combobox')
     fireEvent.focus(picker)
-    const names = within(screen.getByRole('listbox')).getAllByRole('option').map((o) => o.textContent)
+    const names = within(screen.getByRole('listbox'))
+      .getAllByRole('option')
+      .map((o) => o.textContent)
     expect(names.join('|')).not.toContain('Ann Admin')
     expect(names.join('|')).not.toContain('Cora Creator')
     expect(names.join('|')).toContain('Ada Lovelace')

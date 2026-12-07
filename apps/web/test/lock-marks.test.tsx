@@ -76,6 +76,7 @@ function overview(name: string, restricted: boolean): BoardOverview {
     ideaFeaturesEnabled: true,
     restricted,
     createdById: null,
+    canEdit: true,
   }
 }
 

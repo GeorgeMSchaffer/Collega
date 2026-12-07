@@ -104,7 +104,9 @@ describe('creating a Restricted board', () => {
   it.each(['userIds', 'groupIds', 'visibility', 'accessUserIds', 'accessGroupIds'])(
     'shows a 400 keyed %s in the banner',
     async (key) => {
-      create.mockRejectedValue(refusal('/boards', { [key]: 'Those people are not in this organization.' }))
+      create.mockRejectedValue(
+        refusal('/boards', { [key]: 'Those people are not in this organization.' }),
+      )
       const result = await createBoardInPlace(
         IDLE,
         form({ boardId: null, shown: true, users: ['x'] }),
@@ -194,6 +196,8 @@ describe('saving a board with its access', () => {
       .mockResolvedValueOnce(undefined)
       .mockRejectedValueOnce(refusal('/boards/b-1/access', { userIds: 'User u-9 was not found.' }))
     const result = await saveBoard({ error: null }, form({ shown: true, users: ['u-9'] }))
-    expect(result.error).toBe('The board was saved, but who can see it was not. User u-9 was not found.')
+    expect(result.error).toBe(
+      'The board was saved, but who can see it was not. User u-9 was not found.',
+    )
   })
 })
