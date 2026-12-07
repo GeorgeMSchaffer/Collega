@@ -20,6 +20,7 @@ vi.mock('@/lib/server/current-user', async () => {
   return { requireCurrentUser: async () => currentUser() }
 })
 vi.mock('@/components/nav/topbar', () => ({ Topbar: () => null }))
+vi.mock('@/components/boards/new-task-drawer', () => ({ NewTaskDrawer: () => null }))
 vi.mock('@/components/tasks/tasks-table', () => ({
   TasksTable: (props: Record<string, unknown>) => {
     mocks.tableProps(props)
@@ -29,6 +30,9 @@ vi.mock('@/components/tasks/tasks-table', () => ({
 vi.mock('@/lib/data', () => ({
   getWorkBoards: async () => mocks.boards,
   getOpenSprintsByBoard: async () => ({}),
+  getMemberOptions: async () => [],
+  getTagRefs: async () => [],
+  getTaskParentChoices: async () => [],
   getTasks: (...args: unknown[]) => mocks.getTasks(...args),
 }))
 
