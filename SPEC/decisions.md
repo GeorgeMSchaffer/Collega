@@ -28,6 +28,7 @@ Every entry, newest first. "Full below" entries are in this file; the rest are i
 
 | Date | Decision | Status | Where |
 |---|---|---|---|
+| 2026-12-07 | Email delivery, password reset and verify-by-email signup ship before the first tenant | active | full below |
 | 2026-11-09 | Item names the object in presentation; Idea remains the internal model | active | full below |
 | 2026-11-01 | Creators and Org Admins edit boards; access holders see them | active | full below |
 | 2026-10-28 | The Site Admin usage screen: placement, older period, named trail rows | active | full below |
@@ -158,6 +159,22 @@ Every entry, newest first. "Full below" entries are in this file; the rest are i
 | 2026-09-02 | A denied admin route shows a refusal, not a disabled page | superseded in part | [2026-08-31 to 2026-09-04](decisions/archive-2026-08-31-to-2026-09-04.md) |
 | 2026-09-02 | Conversion slices merge to `dev`, not to an integration branch | active | [2026-08-31 to 2026-09-04](decisions/archive-2026-08-31-to-2026-09-04.md) |
 | 2026-09-02 | The board is a scrolling rail of fixed-width columns | active | [2026-08-31 to 2026-09-04](decisions/archive-2026-08-31-to-2026-09-04.md) |
+
+---
+
+## 2026-12-07 — Email delivery, password reset and verify-by-email signup ship before the first tenant
+
+**Decided by the owner.** Three items must ship before a first real tenant is onboarded:
+outbound email delivery (including email for mentions and notifications, which today reach only
+the in-app Inbox), self-service password reset, and verify-by-email registration. Verify-by-email
+closes the registration account-enumeration risk (2026-09-11); it depends on email delivery.
+
+The account-lockout denial of service (2026-09-11) is **not** a first-tenant blocker; it stays a
+recorded open risk, scheduled with the Redis/Vercel KV work.
+
+**Supersedes** the deferral of outbound email delivery and self-service password reset as post-MVP
+(`SPEC/95-next-sprints.md`, `SPEC/10-requirements.md`). Not yet specified: the email provider is a
+new dependency and needs the owner's approval; a spec and comps come first.
 
 ---
 

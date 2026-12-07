@@ -28,6 +28,7 @@ Also merged 2026-12-07: Add New Task on `/tasks` (343).
 
 | Area | Owed | Authority |
 |---|---|---|
+| **First-tenant blockers** | Email delivery (incl. mentions and notifications), self-service password reset, verify-by-email registration. Not specified; the email provider needs dependency approval. Lockout DoS stays a known risk. | `SPEC/decisions.md` 2026-12-07 |
 | **Release close-out** (Sprint 13) | Owner: smoke 9.4–9.9 and the smoke-data decision (runbook step 10); confirm analytics events and View As in production. Runbook §4 says `COLLEGA_ALLOW_DEMO_SEED` unset; decision 2026-10-21 keeps it set: align the runbook. Then close Sprint 13. | `SPEC/50-cutover-runbook.md` |
 | **Restricted boards** | Browser check of 356; `e2e/tests/restricted-board.spec.ts` not run since the merge; idea-scoped mention and assignee candidates (BAG 4e); the Access picker and head count read one page of users. | `SPEC/20-feature-board-access-and-groups.md` |
 | **Usage analytics** | QA 368; browser check of the screen; privacy wording signed off before `COLLEGA_USAGE_TRACKING=on`; Org Admin totals view. | `SPEC/20-feature-analytics.md` Part 3 |
